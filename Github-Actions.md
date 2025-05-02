@@ -13,4 +13,4 @@ sets up R and julia on ubuntu, installing necessary packages and dependencies. R
 
 ### jobs: Finish
 
-Depends on GenBank job -
+Depends on GenBank job - merges clean files, does some high level checks, and spits out a csv
