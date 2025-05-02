@@ -98,4 +98,4 @@ Depends on GenBank job - merges clean files, does some high level checks, and sp
 ## Using ACT to run github actions locally
 
 Sometimes, it can take a very long time to run a particular github action because of issues around builds etc. Using [ACT](https://nektosact.com/installation/homebrew.html) you can run the action on your machine before pushing things up to the github runners. 
-
+* Note that if you're using docker desktop, you may need to [edit your config file](https://forums.docker.com/t/docker-credential-desktop-exe-executable-file-not-found-in-path-using-wsl2/100225/5?u=collinschwantes) from `credsStore` to `credStore` . 
