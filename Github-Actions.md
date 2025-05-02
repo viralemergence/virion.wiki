@@ -1,9 +1,88 @@
-Overview of Github Actions
+## Overview of Github Actions
 
-Currently everything runs in one github action. 
+Currently everything runs in one github action that pulls data in, processes it, and returns a zipped csv file.
+
+```mermaid
+flowchart TB
+
+%% Nodes
+    GMPD2("GMPD2")
+    HP3("HP3")
+    Shaw("Shaw")
+    EID2("EID2 (2015)")
+
+    RECON1("
+**Reconciliation 1**
+• names reconciled to NCBI taxonomy
+• temporal and sampling metadata standardized
+• manual curation of unmatched names
+")
+
+    style RECON1 text-align:left, fill:#efefef, stroke:#a0a0a0;
+    style RECON2 text-align:left, fill:#efefef, stroke:#a0a0a0;
+
+    CLOVER("CLOVER")
+
+    GenBank("fa:fa-arrows-spin GenBank")
+
+    PREDICT("fa:fa-box-archive PREDICT")
+
+    RECON2("**Reconciliation 2**
+• update of dynamic datasets (GenBank)
+• names reconciled to NCBI and ICTV
+• additional quality checks
+• community sourcing for validation
+")
 
 
-Description of each gha file
+    subgraph virion[**Virion flat files**]
+        Virion["fa:fa-file-zipper Virion.csv.gz"]
+        Edgelist["fa:fa-table Edgelist.csv"]
+        TaxonomyHost["fa:fa-table TaxonomyHost.csv"]
+        TaxonomyVirus["fa:fa-table TaxonomyVirus.csv"]
+        Provenance["fa:fa-file-zipper Provenance.csv.gz"]
+        Detection["fa:fa-file-zipper Detection.csv.gz"]
+        Temporal["fa:fa-file-zipper Temporal.csv.gz"]
+        direction TB
+        Edgelist --> Virion
+        TaxonomyHost --> Virion
+        TaxonomyVirus --> Virion
+        Provenance --> Virion
+        Detection --> Virion
+        Temporal --> Virion
+    end
+
+    style virion stroke:#a0a0a0, fill:#efefef;
+
+%% Edge connections between nodes
+    GMPD2 --> RECON1;
+    HP3 --> RECON1;
+    Shaw --> RECON1;
+    EID2 --> RECON1;
+    RECON1 --> CLOVER;
+
+    CLOVER --> RECON2;
+    GenBank --> RECON2;
+    PREDICT --> RECON2;
+
+    RECON2 --> virion;
+
+%% Individual node styling. Try the visual editor toolbar for easier styling!
+    style GMPD2 color:#FFFFFF, fill:#AA00FF, stroke:#AA00FF
+    style HP3 color:#FFFFFF, fill:#AA00FF, stroke:#AA00FF
+    style Shaw color:#FFFFFF, fill:#AA00FF, stroke:#AA00FF
+    style EID2 color:#FFFFFF, fill:#AA00FF, stroke:#AA00FF
+
+    style CLOVER color:#FFFFFF, stroke:#00C853, fill:#00C853
+
+    style GenBank color:#FFFFFF, stroke:#2962FF, fill:#2962FF
+    style PREDICT color:#FFFFFF, stroke:#2962FF, fill:#2962FF
+
+%% You can add notes with two "%" signs in a row!
+```
+
+
+## Description of each gha file
 
 [main.yml](https://github.com/viralemergence/virion/blob/c6f6b8ae25b56372134276a5830925a7a6976982/.github/workflows/main.yml)
 
@@ -14,3 +93,9 @@ sets up R and julia on ubuntu, installing necessary packages and dependencies. R
 ### jobs: Finish
 
 Depends on GenBank job - merges clean files, does some high level checks, and spits out a csv
+
+
+## Using ACT to run github actions locally
+
+Sometimes, it can take a very long time to run a particular github action because of issues around builds etc. Using [ACT](https://nektosact.com/installation/homebrew.html) you can run the action on your machine before pushing things up to the github runners. 
+
