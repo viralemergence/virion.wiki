@@ -38,8 +38,8 @@ Be kind to the people reviewing your code.
 
 ## Pull request acceptance Criteria
 
-- Any functions written are documented with formal documentation tags (roxygen, doctest, etc)  and stored in /R,/py or /jl folder
-- ~~Code runs in the targets framework~~ (coming soon)
+- Any functions written are documented with formal documentation tags (roxygen, doctest, etc) and stored in appropriate folder (/R, Code/Code_dev, etc)
+- Code runs in the targets framework
 - Code is sufficiently documented to allow users familiar with the project to understand functions and processes.
 - Code passes functional tests run either in a CI environment (github actions) or on an project member’s machine. 
 - Functional tests ensure that code meets requirements laid out in specific tasks.
