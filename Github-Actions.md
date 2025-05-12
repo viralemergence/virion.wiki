@@ -102,6 +102,8 @@ Sometimes, it can take a very long time to run a particular github action becaus
 
 
 ```
+# if you have an apple silicon mac make sure you specify --container-architecture linux/amd64
+
 # run the GenBank job (j) 
 act -j 'GenBank'
 
