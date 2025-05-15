@@ -1,6 +1,6 @@
 ## Overview of Github Actions
 
-Currently everything runs in one github action that pulls data in, processes it, and returns a zipped csv file.
+Production data depends on one bespoke workflow that pulls data in, processes it, and returns a zipped csv file. This workflow triggers the generic gh-pages deploy workflow that updates the data on the gh-pages branch.
 
 ```mermaid
 flowchart TB
@@ -84,17 +84,14 @@ flowchart TB
 
 ## Description of each gha file
 
-[main.yml](https://github.com/viralemergence/virion/blob/c6f6b8ae25b56372134276a5830925a7a6976982/.github/workflows/main.yml)
+[main_targets.yml](https://github.com/viralemergence/virion/blob/main/.github/workflows/main_targets.yml)
 
-### jobs: Genbank
+### jobs: targets
 
-sets up R and julia on ubuntu, installing necessary packages and dependencies. Runs R code and uses upload-artifact - [docs for artifacts](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) - to add a preliminary genbank csv to the workflow.
-
-### jobs: Finish
-
-Depends on GenBank job - merges clean files, does some high level checks, and spits out a csv
-
-
+Sets up R and julia on ubuntu, installing necessary packages and dependencies. 
+Runs R code and uses upload-artifact - [docs for artifacts](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) - to add csvs to the repo. 
+Runs a gh-pages deploy step to update the gh-pages branch. 
+ 
 ## Using ACT to run github actions locally
 
 Sometimes, it can take a very long time to run a particular github action because of issues around builds etc. Using [ACT](https://nektosact.com/installation/homebrew.html) you can run the action on your machine before pushing things up to the github runners. 
