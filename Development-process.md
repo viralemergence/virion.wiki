@@ -44,4 +44,6 @@ Be kind to the people reviewing your code.
 - Code passes functional tests run either in a CI environment (github actions) or on an project member’s machine. 
 - Functional tests ensure that code meets requirements laid out in specific tasks.
 
+## Releases
 
+TBD
