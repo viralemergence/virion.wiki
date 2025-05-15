@@ -6,11 +6,7 @@ Specifically it will cover:
 
 * Development processes
 * Github Actions
-* Data Sources 
-* Dependencies
-    * R packages
-    * Julia libraries
-    * Any special system dependencies
+* Reproducing Virion on your machine
 
 # Development History
 
