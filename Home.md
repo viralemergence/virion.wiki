@@ -6,7 +6,7 @@ Specifically it will cover:
 
 * [Development processes](https://github.com/viralemergence/virion/wiki/Development-process)
 * [Github Actions](https://github.com/viralemergence/virion/wiki/Github-Actions)
-* Reproducing Virion on your machine
+* [Reproducing Virion on your machine](https://github.com/viralemergence/virion/wiki/Reproducing-Virion)
 
 # Development History
 
