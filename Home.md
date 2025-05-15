@@ -5,7 +5,7 @@ This wiki will be used for in-depth documentation of the repo.
 Specifically it will cover:
 
 * [Development processes](https://github.com/viralemergence/virion/wiki/Development-process)
-* Github Actions
+* [Github Actions](https://github.com/viralemergence/virion/wiki/Github-Actions)
 * Reproducing Virion on your machine
 
 # Development History
