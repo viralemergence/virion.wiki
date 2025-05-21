@@ -46,7 +46,7 @@ Be kind to the people reviewing your code.
 
 ## Releases - Code Versioning
 
-Code is released after pull requests that modify the data pipeline. The primary function of releases in this repository is to create a versioned instance of the code base. Data sources used to compile to the Virion dataset are not necessarily captured because of size constraints.  If the Virion data file is small enough, it may be attached to a release.  
+Code is released after merging pull requests that modify the data pipeline. The primary function of releases in this repository is to create a versioned instance of the code base. Data sources used to compile to the Virion dataset are not necessarily captured because of size constraints.  If the Virion data file is small enough, it may be attached to a release.  
 
 ## Data Versioning
 
