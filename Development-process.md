@@ -46,11 +46,14 @@ Be kind to the people reviewing your code.
 
 ## Releases - Code Versioning
 
-Code is released after merging pull requests that modify the data pipeline. The primary function of releases in this repository is to create a versioned instance of the code base. Data sources used to compile to the Virion dataset are not necessarily captured because of size constraints.  If the Virion data file is small enough, it may be attached to a release.  
+Code is released after merging pull requests that modify the data pipeline. The primary function of releases in this repository is to create a versioned instance of the code base. Data sources used to compile to the Virion dataset are not necessarily captured because of size constraints.   
 
 ## Data Versioning
 
-Virion is a dynamic data set and users should record which version of the data they are using for analysis. Data are commited to the `gh-pages` branch after daily runs of the `compile virion targets`. Commit history for the gh-pages branch can be found [here](https://github.com/viralemergence/virion/commits/gh-pages/). You can get the permanent link to a specific version of a file by following the instructions [here](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files#press-y-to-permalink-to-a-file-in-a-specific-commit). The permanent link will look something like `https://github.com/viralemergence/virion/blob/844e325b02e2c82ef629ebde7b86b6200c6e62d3/Virion.csv.gz` .
+Virion is a dynamic data set and users should record which version of the data they are using for analysis. Data are deposited into Zenodo after weekly runs of the github actions. 
+
+All versions of the data can be accessed via the [virionData package](https://github.com/viralemergence/virion/wiki/Reproducing-Virion) or
+by directly downloading the data from [Zenod](https://doi.org/10.5281/zenodo.15643003). 
 
 Links to the most recent version of the data can be found in the readme. 
 
