@@ -1,0 +1,6 @@
+## Data Versioning
+
+Virion is a dynamic data set and users should record which version of the data they are using for analysis. Data are deposited into Zenodo after weekly runs of the github actions. 
+
+All versions of the data can be accessed via the [virionData package](https://viralemergence.github.io/virionData/) or
+by directly downloading the data from [Zenod](https://doi.org/10.5281/zenodo.15643003). 
