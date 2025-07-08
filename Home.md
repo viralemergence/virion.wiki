@@ -4,7 +4,7 @@ This wiki will be used for in-depth documentation of the repo.
 
 Specifically it will cover:
 
-* [Accessing data](https://github.com/viralemergence/virion/wiki/Data-Versioning)
+* [Accessing Versioned Data](https://github.com/viralemergence/virion/wiki/Data-Versioning)
 * [Development processes](https://github.com/viralemergence/virion/wiki/Development-process)
 * [Github Actions](https://github.com/viralemergence/virion/wiki/Github-Actions)
 * [Reproducing Virion on your machine](https://github.com/viralemergence/virion/wiki/Reproducing-Virion)
