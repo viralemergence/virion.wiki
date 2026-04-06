@@ -51,8 +51,8 @@ Code is released after merging pull requests that modify the data pipeline. The 
 Virion uses semantic versioning. 
 
 -    Changes including changing field names, changing field types, other breaking changes, OR major changes to the data themselves (e.g. moving away from the NCBI taxonomy) will result in a major release bump (1.0.0 -> 2.0.0)
--    Non-breaking changes that impact end users - changes to capitalization, correcting or refining values, etc - will result in a minor release bumb (1.0.0 -> 1.1.0)
--    Non-breaking changes that do not end-users - fixes, refactoring functions, updating descriptions, adding examples, modifying templates, etc - will result in a patch release bumb (1.0.0 -> 1.0.1)
+-    Non-breaking changes that impact end users - changes to capitalization, correcting or refining values, etc - will result in a minor release bump (1.0.0 -> 1.1.0)
+-    Non-breaking changes that do not end-users - fixes, refactoring functions, updating descriptions, adding examples, modifying templates, etc - will result in a patch release bump (1.0.0 -> 1.0.1)
 
 
 
