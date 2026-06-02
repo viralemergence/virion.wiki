@@ -11,12 +11,12 @@ flowchart TB
     Shaw("Shaw")
     EID2("EID2 (2015)")
 
-    RECON1("
-**Reconciliation 1**
+    RECON1("`
+__Reconciliation 1__
 • names reconciled to NCBI taxonomy
 • temporal and sampling metadata standardized
 • manual curation of unmatched names
-")
+`")
 
     style RECON1 text-align:left, fill:#efefef, stroke:#a0a0a0;
     style RECON2 text-align:left, fill:#efefef, stroke:#a0a0a0;
@@ -27,32 +27,33 @@ flowchart TB
 
     PREDICT("fa:fa-box-archive PREDICT")
 
-    RECON2("**Reconciliation 2**
+    RECON2("`__Reconciliation 2__
 • update of dynamic datasets (GenBank)
 • names reconciled to NCBI and ICTV
 • additional quality checks
 • community sourcing for validation
-")
+`")
 
 
-    subgraph virion[**Virion flat files**]
-        Virion["fa:fa-file-zipper Virion.csv.gz"]
-        Edgelist["fa:fa-table Edgelist.csv"]
-        TaxonomyHost["fa:fa-table TaxonomyHost.csv"]
-        TaxonomyVirus["fa:fa-table TaxonomyVirus.csv"]
-        Provenance["fa:fa-file-zipper Provenance.csv.gz"]
-        Detection["fa:fa-file-zipper Detection.csv.gz"]
-        Temporal["fa:fa-file-zipper Temporal.csv.gz"]
+    subgraph virion[__Virion flat files__]
+        Virion["💾 Virion.csv.gz"]
+        db_table["💾 db_table.csv"]
+        tax_table["💾 tax_table.csv.gz"]
+        ncbi_accession["💾 ncbi_accession.csv.gz"]
         direction TB
-        Edgelist --> Virion
-        TaxonomyHost --> Virion
-        TaxonomyVirus --> Virion
-        Provenance --> Virion
-        Detection --> Virion
-        Temporal --> Virion
+        db_table --"One to Many"--- Virion
+        tax_table --"One to Many"--- Virion
+        Virion --"One to One"---> ncbi_accession
     end
 
     style virion stroke:#a0a0a0, fill:#efefef;
+
+    ZenodoDeposit("`
+__Zenodo Deposit__
+• Creates frictionless data package for Virion
+• Adds descriptive and structural metadata
+• Deposits a new version of Virion into Zenodo
+`")
 
 %% Edge connections between nodes
     GMPD2 --> RECON1;
@@ -66,6 +67,8 @@ flowchart TB
     PREDICT --> RECON2;
 
     RECON2 --> virion;
+
+    virion --> ZenodoDeposit;
 
 %% Individual node styling. Try the visual editor toolbar for easier styling!
     style GMPD2 color:#FFFFFF, fill:#AA00FF, stroke:#AA00FF
