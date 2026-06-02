@@ -23,9 +23,9 @@ __Reconciliation 1__
 
     CLOVER("CLOVER")
 
-    GenBank("fa:fa-arrows-spin GenBank")
+    GenBank("🔄 GenBank")
 
-    PREDICT("fa:fa-box-archive PREDICT")
+    PREDICT("📦 PREDICT")
 
     RECON2("`__Reconciliation 2__
 • update of dynamic datasets (GenBank)
