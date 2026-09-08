@@ -110,3 +110,7 @@ act -j 'targets'
 # run the GenBank job (j) and reuse the containers (r) 
 act -jr 'targets'
 ```
+
+## Trouble Shooting
+- 504 error often around the 10 min mark means a Zenodo api request wasn't handled properly, re-run the action. [Example](https://github.com/viralemergence/virion/actions/runs/33472860210/job/99745982433)  
+- Other errors often come from issues with the cache. [Clear the cache](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manage-caches) and re-run
